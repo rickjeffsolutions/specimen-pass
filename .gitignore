@@ -1,0 +1,100 @@
+# specimen-pass .gitignore
+# started this around 1am, probably missed stuff — будем посмотреть
+
+# deps
+node_modules/
+vendor/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+
+# build artifacts
+dist/
+build/
+out/
+*.egg-info/
+.eggs/
+
+# the whole reason this project exists — никогда не коммить это
+permits/generated/
+permits/drafts/
+*.permit.pdf
+*.cites_pdf
+exports/signed/
+exports/staging/
+shipment_manifests/
+
+# secrets — Fatima KEEP TELLING ME but I keep forgetting
+.env
+.env.local
+.env.production
+.env.*.local
+config/secrets.yml
+config/keys.json
+secrets/
+credentials/
+*.pem
+*.key
+*.p12
+*.pfx
+
+# databases — не надо
+*.sqlite
+*.sqlite3
+*.db
+db/data/
+
+# logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# OS garbage
+.DS_Store
+.DS_Store?
+._*
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# editors
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.project
+.classpath
+
+# coverage / test output
+coverage/
+.coverage
+htmlcov/
+.pytest_cache/
+.nyc_output/
+
+# temporary permit working files — #CR-2291 asked us to stop tracking these
+tmp/
+temp/
+*.tmp
+*.bak
+*.orig
+
+# specimen photo uploads (some of these are LARGE, asked about git-lfs but not yet)
+uploads/specimens/
+static/uploads/
+media/
+
+# caches
+.cache/
+.parcel-cache/
+.next/
+.nuxt/
+*.tsbuildinfo
+
+# compiled python — why is this always showing up in diffs
+*.so
+*.dylib

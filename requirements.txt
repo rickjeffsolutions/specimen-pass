@@ -1,0 +1,85 @@
+# requirements.txt
+# last updated: somewhen in april i think? check with Renata
+# TODO: clean this up before v0.9 release (JIRA-3341)
+
+# --- core ---
+flask==3.0.2
+flask-sqlalchemy==3.1.1
+flask-migrate==4.0.5
+flask-login==0.6.3
+flask-wtf==1.2.1
+sqlalchemy==2.0.29
+alembic==1.13.1
+werkzeug==3.0.1
+click==8.1.7
+
+# --- http / external APIs ---
+requests==2.31.0
+httpx==0.27.0
+certifi==2024.2.2
+urllib3==2.2.1
+
+# --- cites API + permit parsing ---
+lxml==5.1.0
+xmltodict==0.13.0
+pycountry==23.12.11
+# pycountry is kind of overkill for what we do but meh — NL
+
+# --- pdf generation (permit documents) ---
+reportlab==4.1.0
+pypdf==4.1.0
+# weasyprint was here, ripped it out, caused hell on alpine — ask Tomasz
+
+# --- scheduling / background jobs ---
+celery==5.3.6
+redis==5.0.3
+kombu==5.3.4
+
+# --- validation / serialization ---
+pydantic==2.6.3
+marshmallow==3.21.0
+email-validator==2.1.1
+
+# --- auth / crypto ---
+cryptography==42.0.5
+pyjwt==2.8.0
+bcrypt==4.1.2
+pyotp==2.9.0
+
+# --- storage ---
+boto3==1.34.69
+# s3 for permit scans. AWS creds in config.py, TODO: move to vault (blocked since Feb)
+
+# --- db drivers ---
+psycopg2-binary==2.9.9
+pymongo==4.6.2
+
+# --- utils ---
+python-dateutil==2.9.0
+pytz==2024.1
+python-dotenv==1.0.1
+humanize==4.9.0
+shortuuid==1.0.13
+tenacity==8.2.3
+
+# --- ML stuff ?? ---
+# Renata wanted some anomaly detection for flagged shipments
+# idk if we're actually doing this, leaving it in for now
+# не удалять до разговора с ней
+torch==2.2.1
+tensorflow==2.16.1
+pandas==2.2.1
+numpy==1.26.4
+scikit-learn==1.4.1
+# ...none of these are actually used anywhere yet. CR-2291
+
+# --- dev / test ---
+pytest==8.1.0
+pytest-flask==1.3.0
+pytest-cov==4.1.0
+factory-boy==3.3.0
+faker==24.2.0
+black==24.3.0
+flake8==7.0.0
+mypy==1.9.0
+ipython==8.22.2
